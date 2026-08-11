@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ---- Palette (olihon-brand-identity.md §5.2) ---- */
+  --color-brand: #3db329;
+  --color-brand-dark: #2e8a20;
+  --color-brand-deep: #1f5c15;
+  --color-accent: #d93a34;
+  --color-accent-dark: #b62b26;
+  --color-paper: #ffffff;
+  --color-warm: #f7f3ee;
+  --color-warm-deep: #ede5da;
+  --color-ink: #1f1b18;
+  --color-muted: #6b6560;
+
+  /* ---- Type ----
+     `--font-raleway` is injected by next/font; Satoshi arrives from the
+     Fontshare stylesheet linked in layout.tsx. Satoshi carries no Cyrillic,
+     so Raleway sits behind it in the same stack and the browser picks per
+     glyph — Latin headings set in Satoshi, Mongolian in Raleway, with no
+     conditional logic anywhere. */
+  --font-heading: "Satoshi", var(--font-raleway), system-ui, sans-serif;
+  --font-sans: var(--font-raleway), system-ui, sans-serif;
+
+  /* ---- Motion ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Overlay open → freeze the page behind it */
+body[data-menu-open="true"] {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------
+   Reveal masks. The pre-animation state lives in CSS so there is no
+   flash of already-positioned text on first paint.
+   --------------------------------------------------------------- */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders — the mask box is otherwise flush with the
+     baseline and clips the tails of у, р, g, y. */
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+.line-mask > span {
+  display: block;
+  transform: translateY(115%);
+  will-change: transform;
+}
+
+/* Used by <Reveal>. The viewport trigger must live on an unclipped
+   ancestor, never on the translated child — IntersectionObserver clips a
+   target by every ancestor's overflow before measuring it, so a child that
+   starts outside its mask would never register as visible. */
+.mask-box {
+  overflow: hidden;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+[data-fade] {
+  opacity: 0;
+}
+
+/* Tabular figures for prices, dates and room counts */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span {
+    transform: none;
+  }
+  [data-fade] {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
