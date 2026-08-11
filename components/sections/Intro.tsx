@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useCopy } from "@/lib/lang";
+import CurveSeam from "@/components/CurveSeam";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -11,8 +12,13 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
  * The whole effect is two rules working together: the hero is
  * `sticky top-0`, and this section has its own opaque background plus a
  * higher stacking order. No scroll listener is involved, so it stays smooth
- * on a phone and costs nothing on the main thread — the shadow along the top
- * edge is what sells it as a separate sheet of paper being drawn up.
+ * on a phone and costs nothing on the main thread.
+ *
+ * The top edge is a paper-coloured arc rather than a ruled line: it sits
+ * level with the panel at the left and right and sags in the middle, so the
+ * photograph above bulges down into it. Deliberately no shadow — the edge
+ * reads as a clean cut, and a shadow along it just looked like the straight
+ * rule it replaced. The arc deepens as this section scrolls into view.
  */
 export default function Intro() {
   const { lang, t } = useCopy();
@@ -20,10 +26,12 @@ export default function Intro() {
   const words = t.intro.body.split(" ");
 
   return (
-    <section
-      id="about"
-      className="relative z-10 w-full scroll-mt-24 bg-paper shadow-[0_-40px_80px_-30px_rgba(20,26,18,0.35)]"
-    >
+    <section id="about" className="relative z-10 w-full scroll-mt-24 bg-paper">
+      <CurveSeam
+        animate="scrub"
+        className="absolute inset-x-0 top-0 -translate-y-[calc(100%-1px)] text-paper"
+      />
+
       <div className="mx-auto w-full max-w-[1180px] px-5 py-[16vh] md:px-10">
         {/* Word-by-word fade as the paragraph comes up — slow enough to read
             as the text settling rather than as an effect. */}
