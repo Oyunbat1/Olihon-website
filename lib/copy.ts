@@ -69,6 +69,17 @@ export interface Copy {
     items: { name: string; capacity: string }[];
   };
 
+  footer: {
+    navLabel: string;
+    roomsLabel: string;
+    contactLabel: string;
+    bookLabel: string;
+    bookLine: string;
+    allRooms: string;
+    rights: string;
+    place: string;
+  };
+
   /* The dynamic /rooms/[slug] detail page. */
   roomDetail: {
     back: string;
@@ -107,18 +118,14 @@ export interface Copy {
     disclaimer: string;
   };
 
+  /* Shared contact wording. The standalone Contact section was removed once
+     the footer covered it, so only what the footer and the burger overlay
+     still use survives here. */
   contact: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    addressLabel: string;
     phoneLabel: string;
-    emailLabel: string;
     findUs: string;
     callCta: string;
     emailCta: string;
-    altLabel: string;
-    imageAlt: string;
   };
 }
 
@@ -221,6 +228,17 @@ const mn: Copy = {
       { name: "Гурван ортой люкс", capacity: "3 зочин" },
       { name: "Дөрвөн ортой стандарт", capacity: "4 зочин" },
     ],
+  },
+
+  footer: {
+    navLabel: "ХУУДАС",
+    roomsLabel: "ӨРӨӨ",
+    contactLabel: "ХОЛБОО БАРИХ",
+    bookLabel: "ЗАХИАЛГА",
+    bookLine: "Ийш хүртэл уншсан бол, залгаад асуучихад болно.",
+    allRooms: "Бүх өрөө",
+    rights: "Бүх эрх хамгаалагдсан.",
+    place: "2005 ОНООС · ЧОЙБАЛСАН",
   },
 
   roomDetail: {
@@ -373,6 +391,17 @@ const en: Copy = {
       { name: "Triple Suite", capacity: "3 guests" },
       { name: "Standard Quad", capacity: "4 guests" },
     ],
+  },
+
+  footer: {
+    navLabel: "SITEMAP",
+    roomsLabel: "ROOMS",
+    contactLabel: "CONTACT",
+    bookLabel: "BOOKING",
+    bookLine: "You've read this far — you may as well call.",
+    allRooms: "All rooms",
+    rights: "All rights reserved.",
+    place: "SINCE 2005 · CHOIBALSAN",
   },
 
   roomDetail: {

@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/lang";
 import { RouteTransitionProvider } from "@/lib/transition";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 /* Body face. Raleway carries Cyrillic, so it also stands in for Satoshi on
    Mongolian headings — see the --font-heading stack in globals.css. */
@@ -50,6 +51,7 @@ export default function RootLayout({
           <RouteTransitionProvider>
             <Header />
             {children}
+            <Footer />
           </RouteTransitionProvider>
         </LanguageProvider>
       </body>

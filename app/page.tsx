@@ -5,7 +5,6 @@ import Offer from "@/components/sections/Offer";
 import RoomTypes from "@/components/sections/RoomTypes";
 import Place from "@/components/sections/Place";
 import Location from "@/components/sections/Location";
-import Contact from "@/components/sections/Contact";
 
 /**
  * The hero is `sticky top-0`; everything after it carries its own opaque
@@ -23,10 +22,8 @@ export default function Home() {
       <RoomTypes />
       <Place />
       <Location />
-      <Contact />
-
-      {/* Real footer chrome (logo, socials, copyright) is intentionally
-          not built yet — Oyunbat is deciding what kind fits the site. */}
+      {/* Contact lives in the footer now (app/layout.tsx), which every
+          route carries — the #contact anchor resolves there. */}
     </main>
   );
 }

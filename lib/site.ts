@@ -78,6 +78,10 @@ export const site = {
     { slug: "standard-4", capacity: 4, count: 2, price: null, image: "/images/room-standard.jpg" },
   ],
 
+  /* Which rates the footer shortlists. Held as slugs rather than indices so
+     the labels stay derived from copy.roomsPage.items and cannot drift. */
+  footerRooms: ["lux-1", "lux-2", "family"],
+
   cta: {
     bookHref: "#book",
   },
