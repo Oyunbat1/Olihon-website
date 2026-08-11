@@ -21,7 +21,7 @@ export default function RoomTypes() {
   return (
     <section
       id="roomtypes"
-      className="relative z-10 w-full scroll-mt-24 border-t border-ink/10 bg-paper"
+      className="relative z-10 w-full scroll-mt-[104px] border-t border-ink/10 bg-paper md:scroll-mt-[128px]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-[14vh] md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

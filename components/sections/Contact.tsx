@@ -21,7 +21,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-10 w-full scroll-mt-24 border-t border-ink/10 bg-warm"
+      className="relative z-10 w-full scroll-mt-[104px] border-t border-ink/10 bg-warm md:scroll-mt-[128px]"
     >
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-12 px-5 pt-[16vh] pb-[10vh] md:grid-cols-12 md:gap-10 md:px-10">
         {/* ---------- Statement ---------- */}

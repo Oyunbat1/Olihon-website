@@ -49,7 +49,7 @@ export default function Rooms() {
     <section
       ref={root}
       id="rooms"
-      className="relative z-10 w-full scroll-mt-24 bg-paper"
+      className="relative z-10 w-full scroll-mt-[104px] bg-paper md:scroll-mt-[128px]"
     >
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-12 px-5 py-[14vh] md:grid-cols-12 md:gap-14 md:px-10">
         {/* ---------- Frame ---------- */}

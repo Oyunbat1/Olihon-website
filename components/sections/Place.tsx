@@ -63,7 +63,7 @@ export default function Place() {
     <section
       ref={root}
       id="place"
-      className="relative z-10 w-full scroll-mt-24 overflow-hidden border-t border-ink/10 bg-paper"
+      className="relative z-10 w-full scroll-mt-[104px] overflow-hidden border-t border-ink/10 bg-paper md:scroll-mt-[128px]"
     >
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-16 px-5 py-[16vh] md:grid-cols-12 md:gap-10 md:px-10">
         {/* ---------- Statement ---------- */}

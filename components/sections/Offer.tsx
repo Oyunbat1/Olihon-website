@@ -55,7 +55,7 @@ export default function Offer() {
     <section
       ref={root}
       id="amenities"
-      className="relative z-10 w-full scroll-mt-24 bg-paper"
+      className="relative z-10 w-full scroll-mt-[104px] bg-paper md:scroll-mt-[128px]"
     >
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-x-10 gap-y-20 px-5 pb-[16vh] md:grid-cols-12 md:px-10">
         {t.offer.cards.map((card, i) => (

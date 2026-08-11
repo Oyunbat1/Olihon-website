@@ -26,7 +26,10 @@ export default function Intro() {
   const words = t.intro.body.split(" ");
 
   return (
-    <section id="about" className="relative z-10 w-full scroll-mt-24 bg-paper">
+    <section
+      id="about"
+      className="relative z-10 w-full scroll-mt-[104px] bg-paper md:scroll-mt-[128px]"
+    >
       <CurveSeam
         animate="scrub"
         className="absolute inset-x-0 top-0 -translate-y-[calc(100%-1px)] text-paper"

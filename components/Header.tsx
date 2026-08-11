@@ -12,6 +12,14 @@ import MenuOverlay from "./MenuOverlay";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+/* The bar's own height, in px, matching the h-[...] classes below. The mark
+   is absolutely positioned so it contributes nothing to the row's height —
+   without an explicit height here the background box is sized by the short
+   text row alone and the mark hangs out underneath it. Tallest content is
+   the mark plus its tagline: 44+8+10 = 62 on mobile, 56+8+11 = 75 from md. */
+const HEADER_H = 88;
+const HEADER_H_MD = 108;
+
 /**
  * The reference keeps its header to three things: one word on the left, the
  * mark centred, one word on the right. The burger lives with the left word
@@ -32,8 +40,10 @@ export default function Header() {
       setOverHero(false);
       return;
     }
+    /* Flip to the light bar just as the hero's foot passes under the header,
+       so the switch happens behind the bar rather than in open view. */
     const onScroll = () =>
-      setOverHero(window.scrollY < window.innerHeight - 90);
+      setOverHero(window.scrollY < window.innerHeight - HEADER_H_MD);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -72,11 +82,11 @@ export default function Header() {
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.1, ease: EASE, delay: 0.7 }}
-        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-out ${
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-[88px] transition-colors duration-500 ease-out md:h-[108px] ${
           overHero ? "bg-transparent" : "bg-paper/95 backdrop-blur-sm"
         }`}
       >
-        <div className="flex items-start justify-between px-5 pt-6 md:px-10 md:pt-8">
+        <div className="relative flex h-full items-center justify-between px-5 md:px-10">
           {/* ---------- Menu ---------- */}
           <div className="pointer-events-auto flex items-center gap-5">
             <button
@@ -109,7 +119,7 @@ export default function Header() {
             href={resolveHref(pathname, "#top")}
             aria-label={site.name}
             onClick={go("#top")}
-            className={`pointer-events-auto absolute left-1/2 top-5 flex -translate-x-1/2 flex-col items-center transition-[color,opacity] duration-500 hover:opacity-80 md:top-6 ${
+            className={`pointer-events-auto absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-[color,opacity] duration-500 hover:opacity-80 ${
               overHero ? "text-paper" : "text-accent"
             }`}
           >
