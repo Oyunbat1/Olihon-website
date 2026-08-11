@@ -35,7 +35,6 @@ export const site = {
     ],
     place: ["/images/place-wide.jpg", "/images/place-near.jpg"],
     location: "/images/location.jpg",
-    contact: "/images/contact.jpg",
   },
 
   /**

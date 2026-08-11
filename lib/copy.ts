@@ -278,17 +278,10 @@ const mn: Copy = {
   },
 
   contact: {
-    eyebrow: "ХОЛБОО БАРИХ",
-    heading: "Асуух зүйл байвал, залгаарай.",
-    body: "Захиалга, үнэ, сул өрөөний талаар утсаар эсвэл и-мэйлээр асууж болно. Дөрвөн дугаар холбогдож болдог, гол шугам доор байна — бусад нь завгүй үед туслах дугаарууд.",
-    addressLabel: "Хаяг",
     phoneLabel: "Утас",
-    emailLabel: "И-мэйл",
     findUs: "Газрын зураг дээр",
     callCta: "Залгах",
     emailCta: "И-мэйл бичих",
-    altLabel: "Бусад дугаар",
-    imageAlt: "Ольхоны фасад, өдрийн гэрэлд",
   },
 };
 
@@ -441,17 +434,10 @@ const en: Copy = {
   },
 
   contact: {
-    eyebrow: "CONTACT",
-    heading: "If you have a question, call.",
-    body: "Bookings, rates and availability are handled by phone or email. The line below is the one to try first — the others are backup numbers for when it's busy.",
-    addressLabel: "Address",
     phoneLabel: "Telephone",
-    emailLabel: "Email",
     findUs: "Open in maps",
     callCta: "Call",
     emailCta: "Send an email",
-    altLabel: "Other numbers",
-    imageAlt: "The Olihon facade in daylight",
   },
 };
 
